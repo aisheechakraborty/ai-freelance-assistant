@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Freelance Assistant — Start Earning Online Today</title>
+  <meta name="description" content="AI-powered multi-agent freelance mentor. Analyzes your skills, finds gigs, writes proposals, and generates portfolio content to help you start earning online.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+  <div class="particle-container"></div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-brand">
+      <span class="nav-icon">💼</span>
+      <span class="nav-title">FreelanceAI</span>
+    </div>
+    <div class="nav-links">
+      <a href="#" id="nav-home" class="nav-link active" onclick="showSection('hero')">Home</a>
+      <a href="#" id="nav-setup" class="nav-link" onclick="showSection('setup')">Setup</a>
+      <a href="#" id="nav-results" class="nav-link" onclick="showSection('results')">Results</a>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="hero" class="section active">
+    <div class="hero-content">
+      <div class="hero-badge">🤖 Multi-Agent AI System</div>
+      <h1 class="hero-title">
+        AI Freelance<br>
+        <span class="gradient-text">Assistant</span>
+      </h1>
+      <p class="hero-subtitle">
+        Four AI agents working together to analyze your skills, find perfect gigs,
+        write winning proposals, and generate portfolio content — your complete
+        roadmap to start earning online.
+      </p>
+      <button id="hero-cta" class="btn btn-primary btn-lg" onclick="showSection('setup')">
+        <span>Get Started</span>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+
+      <!-- Agent Cards Preview -->
+      <div class="agent-preview-grid">
+        <div class="agent-card agent-skill">
+          <div class="agent-card-icon">🧠</div>
+          <h3>Skill Analyzer</h3>
+          <p>Identifies your best beginner-friendly skills based on interests and availability</p>
+        </div>
+        <div class="agent-card agent-gig">
+          <div class="agent-card-icon">💼</div>
+          <h3>Gig Finder</h3>
+          <p>Discovers in-demand freelancing opportunities tailored to your profile</p>
+        </div>
+        <div class="agent-card agent-proposal">
+          <div class="agent-card-icon">✉️</div>
+          <h3>Proposal Writer</h3>
+          <p>Creates professional, ready-to-send client proposals that win jobs</p>
+        </div>
+        <div class="agent-card agent-content">
+          <div class="agent-card-icon">🧾</div>
+          <h3>Content Generator</h3>
+          <p>Produces high-quality portfolio samples to showcase your abilities</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SETUP SECTION ============ -->
+  <section id="setup" class="section">
+    <div class="setup-container">
+      <div class="setup-header">
+        <h2>Tell Us About You</h2>
+        <p>Fill in your details and let our AI agents do the rest</p>
+      </div>
+
+      <div class="input-card">
+        <!-- Background -->
+        <div class="form-group">
+          <label for="background-input">Your Background <small>(optional)</small></label>
+          <input type="text" id="background-input" placeholder="e.g., College student, Marketing graduate, Stay-at-home parent" class="form-input">
+        </div>
+
+        <!-- Existing Skills -->
+        <div class="form-group">
+          <label for="skills-input">Existing Skills <small>(optional)</small></label>
+          <input type="text" id="skills-input" placeholder="e.g., Writing, Photoshop, Excel, Social media" class="form-input">
+        </div>
+
+        <!-- Interests (Required) -->
+        <div class="form-group">
+          <label for="interests-input">Your Interests <small>(required)</small></label>
+          <textarea id="interests-input" rows="2" placeholder="e.g., Creative writing, social media, tech, design, marketing" class="form-input form-textarea"></textarea>
+        </div>
+
+        <!-- Time & Platform -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="time-per-day">Time Available Per Day</label>
+            <div class="slider-container">
+              <input type="range" id="time-per-day" min="1" max="10" value="3" class="form-slider">
+              <span id="time-display" class="slider-value">3 hrs/day</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Preferred Platform</label>
+            <div class="platform-selector">
+              <button type="button" class="platform-btn active" data-platform="Fiverr" onclick="return false;">Fiverr</button>
+              <button type="button" class="platform-btn" data-platform="Upwork" onclick="return false;">Upwork</button>
+              <button type="button" class="platform-btn" data-platform="Both" onclick="return false;">Both</button>
+              <button type="button" class="platform-btn" data-platform="Other" onclick="return false;">Other</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Niche -->
+        <div class="form-group">
+          <label for="niche-input">Preferred Niche <small>(optional)</small></label>
+          <input type="text" id="niche-input" placeholder="e.g., Health & fitness, Tech startups, E-commerce" class="form-input">
+        </div>
+
+        <!-- Submit -->
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg btn-launch" onclick="startAnalysis()">
+            <span class="btn-pulse"></span>
+            🚀 Analyze & Generate Plan
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS SECTION ============ -->
+  <section id="results" class="section">
+    <div class="results-container">
+      <!-- Agent Status Bar -->
+      <div class="agent-status-bar">
+        <div class="agent-status" id="status-skill">
+          <span class="status-dot"></span>
+          <span class="status-icon">🧠</span>
+          <span class="status-name">Skill Analyzer</span>
+          <span class="status-state">Idle</span>
+        </div>
+        <div class="agent-status" id="status-gig">
+          <span class="status-dot"></span>
+          <span class="status-icon">💼</span>
+          <span class="status-name">Gig Finder</span>
+          <span class="status-state">Idle</span>
+        </div>
+        <div class="agent-status" id="status-proposal">
+          <span class="status-dot"></span>
+          <span class="status-icon">✉️</span>
+          <span class="status-name">Proposal Writer</span>
+          <span class="status-state">Idle</span>
+        </div>
+        <div class="agent-status" id="status-content">
+          <span class="status-dot"></span>
+          <span class="status-icon">🧾</span>
+          <span class="status-name">Content Gen</span>
+          <span class="status-state">Idle</span>
+        </div>
+      </div>
+
+      <!-- Results Header -->
+      <div class="results-header">
+        <h2>🎯 Your Freelance Plan</h2>
+        <button class="btn btn-ghost btn-sm" onclick="startOver()">🔄 Start Over</button>
+      </div>
+
+      <!-- Tab Navigation -->
+      <div class="result-tab-nav">
+        <button class="result-tab-btn active" data-tab="skills" onclick="switchResultTab('skills')">🧠 Skills</button>
+        <button class="result-tab-btn" data-tab="gigs" onclick="switchResultTab('gigs')">💼 Gig Ideas</button>
+        <button class="result-tab-btn" data-tab="proposal" onclick="switchResultTab('proposal')">✉️ Proposal</button>
+        <button class="result-tab-btn" data-tab="content" onclick="switchResultTab('content')">🧾 Sample Work</button>
+      </div>
+
+      <!-- Skills Tab -->
+      <div class="result-tab-content active" id="tab-skills">
+        <div id="skills-output" class="skills-grid"></div>
+      </div>
+
+      <!-- Gigs Tab -->
+      <div class="result-tab-content" id="tab-gigs">
+        <p style="color:var(--text-muted);font-size:0.85rem;margin-bottom:16px;">💡 Click a gig card to regenerate the proposal and content specifically for that gig.</p>
+        <div id="gigs-output" class="gigs-grid"></div>
+      </div>
+
+      <!-- Proposal Tab -->
+      <div class="result-tab-content" id="tab-proposal">
+        <div id="proposal-output"></div>
+      </div>
+
+      <!-- Content Tab -->
+      <div class="result-tab-content" id="tab-content">
+        <div id="content-output"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text" id="loading-text">Initializing agents...</p>
+      <div class="loading-agents">
+        <span class="la" id="la-skill">🧠 Skill Analyzer</span>
+        <span class="la" id="la-gig">💼 Gig Finder</span>
+        <span class="la" id="la-proposal">✉️ Proposal Writer</span>
+        <span class="la" id="la-content">🧾 Content Gen</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="js/agents.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

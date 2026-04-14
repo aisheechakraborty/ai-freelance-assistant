@@ -1,0 +1,13 @@
+{
+  "name": "ai-freelance-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered multi-agent freelance mentor — skill analyzer, gig finder, proposal writer, and content generator",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["freelance", "ai", "mentor", "gig", "proposal"],
+  "author": "Avijit Dey",
+  "license": "MIT"
+}
